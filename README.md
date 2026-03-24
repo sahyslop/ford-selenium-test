@@ -20,8 +20,6 @@ This project automates several core user flows on a dealership website, includin
 * **Page Object Model** used to separate test logic from UI locators and interactions
 * **Explicit waits** implemented to reduce flaky tests and handle dynamic page loading
 * **PyTest fixtures** used to manage WebDriver lifecycle and configuration
-* Tests structured to validate **real user workflows**
-
 ---
 
 ## Test Coverage
