@@ -1,8 +1,40 @@
-# Briarwood Ford UI Test Suite
+# Ford Dealer Selenium Test Suite
 
-Selenium-based end-to-end tests for [briarwoodford.com](https://www.briarwoodford.com), built with pytest and the Page Object Model pattern.
+Selenium-based end-to-end tests for **briarwoodford.com**, built with **Python, Selenium WebDriver, and pytest** using the **Page Object Model (POM)** pattern.
 
-## Structure
+This project automates several core user flows on a dealership website, including homepage validation, inventory browsing, and contact page interactions.
+
+---
+
+## Tech Stack
+
+* Python
+* Selenium WebDriver
+* PyTest
+* Page Object Model architecture
+
+---
+
+## Key Design Decisions
+
+* **Page Object Model** used to separate test logic from UI locators and interactions
+* **Explicit waits** implemented to reduce flaky tests and handle dynamic page loading
+* **PyTest fixtures** used to manage WebDriver lifecycle and configuration
+* Tests structured to validate **real user workflows**
+
+---
+
+## Test Coverage
+
+| File                | What it tests                                                                                |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| `test_homepage.py`  | Page title, URL validation, phone number presence/format, logo visibility                    |
+| `test_inventory.py` | New and used inventory pages load, vehicle cards present, navigation to vehicle detail pages |
+| `test_contact.py`   | Contact form interactions *(in progress)*                                                    |
+
+---
+
+## Project Structure
 
 ```
 ford_test/
@@ -14,46 +46,69 @@ ford_test/
 └── requirements.txt     # Dependencies
 ```
 
+---
+
+## Page Objects
+
+| Class               | URL                               |
+| ------------------- | --------------------------------- |
+| `BasePage`          | Shared helpers (open, find, wait) |
+| `HomePage`          | `/`                               |
+| `NewInventoryPage`  | `/searchnew.aspx`                 |
+| `UsedInventoryPage` | `/searchused.aspx`                |
+| `VehicleDetailPage` | Dynamic vehicle detail pages      |
+
+---
+
 ## Setup
 
-**Prerequisites:** Python 3, Google Chrome, and [ChromeDriver](https://googlechromelabs.github.io/chrome-for-testing/) on your PATH.
+**Prerequisites**
 
-```bash
+* Python 3
+* Google Chrome
+* ChromeDriver available on your system `PATH`
+
+Create a virtual environment and install dependencies:
+
+```
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+---
+
 ## Running Tests
 
-```bash
-# Run all tests (opens a visible Chrome window)
+Run all tests (opens a visible Chrome window):
+
+```
 pytest
+```
 
-# Run headless (no browser window)
+Run headless:
+
+```
 pytest --headless
+```
 
-# Run a specific test file
+Run a specific test file:
+
+```
 pytest test_homepage.py
+```
 
-# Verbose output
+Verbose output:
+
+```
 pytest -v
 ```
 
-## Test Coverage
+---
 
-| File | What it tests |
-|------|---------------|
-| `test_homepage.py` | Page title, URL, phone number presence/validity, logo visibility |
-| `test_inventory.py` | New inventory page loads, vehicle cards present, clicking through to detail pages; used inventory page loads, vehicle cards present, new vs. used URLs differ |
-| `test_contact.py` | *(in progress)* |
+## Future Improvements
 
-## Page Objects (`pages.py`)
-
-| Class | URL |
-|-------|-----|
-| `BasePage` | Shared helpers (open, find, wait) |
-| `HomePage` | `/` |
-| `NewInventoryPage` | `/searchnew.aspx` |
-| `UsedInventoryPage` | `/searchused.aspx` |
-| `VehicleDetailPage` | Dynamic VDP URL after clicking a vehicle |
+* Expand contact form test coverage
+* Add additional assertions for inventory filtering and vehicle detail pages
+* Integrate test reporting (e.g., Allure or HTML reports)
+* Add CI pipeline for automated test runs
